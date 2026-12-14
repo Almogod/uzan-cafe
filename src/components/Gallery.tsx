@@ -126,6 +126,11 @@ export function Gallery() {
               <span className="ml-3 font-sans text-sm text-chalk/50">
                 {(index ?? 0) + 1} / {gallery.length}
               </span>
+              {current.credit && (
+                <span className="mt-1 block font-sans text-xs text-chalk/55">
+                  Photo by {current.credit}, shared on Google Maps
+                </span>
+              )}
             </p>
             <button
               type="button"

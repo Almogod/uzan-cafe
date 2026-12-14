@@ -16,12 +16,12 @@ export const site = {
   whatsapp: "",
   instagram: "https://www.instagram.com/cafeuzan",
   instagramHandle: "@cafeuzan",
-  // Link a full menu (PDF in /public or a page) here and a "Full menu" button appears.
-  fullMenuUrl: "",
+  // The full menu page (src/app/menu). Set to "" to hide the "Full menu" buttons.
+  fullMenuUrl: "/menu/",
   // Add delivery listings here if the cafe joins them.
   zomatoUrl: "",
   swiggyUrl: "",
-  priceRange: "₹",
+  priceRange: "₹60–₹349",
   address: {
     street: "MG Rd, near BJP Bhawan, Latasil, Uzan Bazar",
     locality: "Guwahati",
@@ -57,12 +57,12 @@ export const hours: { day: number; label: string; short: string; open: string; c
 ];
 
 export const nav = [
-  { href: "#story", label: "Story" },
-  { href: "#menu", label: "Menu" },
-  { href: "#moments", label: "Moments" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#visit", label: "Visit" },
+  { href: "/#story", label: "Story" },
+  { href: "/menu/", label: "Menu" },
+  { href: "/#moments", label: "Moments" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#visit", label: "Visit" },
 ] as const;
 
 export function whatsappUrl(message: string) {

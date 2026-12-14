@@ -10,7 +10,7 @@ const details = [
     text: "Your name, a compliment and a fresh flower, written by hand at the counter.",
   },
   {
-    photo: "ambient-lights",
+    photo: "garden-interior",
     title: "A garden on the ceiling",
     text: "Hanging flowers, glass orbs and filament bulbs over cobalt-blue tables.",
   },

@@ -18,22 +18,26 @@ Cloudflare Pages settings: build command `npm run build`, output directory `out`
 | What | File |
 | --- | --- |
 | Phone, address, hours, Google rating, Instagram, WhatsApp, menu and delivery links | `src/data/site.ts` |
-| Signature drinks and dishes, prices, review quotes, drink colours (also used by the 3D cup) | `src/data/menu.ts` |
+| Signature drinks and dishes on the home page, review quotes, drink colours (also used by the 3D cup) | `src/data/menu.ts` |
+| Full menu with prices (the `/menu/` page and its structured data) | `src/data/fullMenu.ts` |
 | Google review excerpts in the carousel | `src/data/reviews.ts` |
-| Gallery photos and captions | `src/data/gallery.ts` |
+| Gallery photos, captions and photo credits | `src/data/gallery.ts` |
 | Colours, fonts, spacing | `src/app/globals.css` (`@theme`) |
 | 3D storefront (hero) | `src/components/three/StorefrontScene.tsx` |
 | 3D "write your name" cup | `src/components/three/CupScene.tsx` |
 
 ### Common edits
 
-- **Prices:** set `price` on an item in `src/data/menu.ts`. Items without a price simply don't show one.
+- **Prices:** the full menu lives in `src/data/fullMenu.ts` (one price per item, or one per style for momos,
+  noodles, chopsuey and sizzlers). A `null` price shows "Ask". The home-page signatures in `src/data/menu.ts`
+  have their own `price`; keep the two in step.
 - **WhatsApp reservations:** put the number (digits with country code, e.g. `919101719110`) in
   `site.whatsapp`. "Reserve on WhatsApp" then appears in the Visit section.
-- **Full menu:** drop a PDF in `public/` and set `site.fullMenuUrl` (e.g. `/menu.pdf`). A "Full menu" button appears.
+- **Full menu link:** `site.fullMenuUrl` points at `/menu/`. Set it to `""` to hide the "Full menu" button.
 - **Zomato / Swiggy:** set `site.zomatoUrl` / `site.swiggyUrl`.
 - **Photos:** add JPGs to `assets/photos/`, run `npm run images` (this writes resized WebP files to `public/media/`),
-  then reference them by file name (without `.jpg`) in the data files.
+  then reference them by file name (without `.jpg`) in the data files. Photos taken by guests (from Google Maps)
+  carry a `credit` in `gallery.ts`, shown in the photo viewer; swap them for the cafe's own shots when you can.
 - **Moving to cafeuzan.com:** change `SITE_URL` in `src/data/site.ts`; the canonical tag, OG images, sitemap
   and structured data all follow.
 

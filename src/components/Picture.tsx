@@ -11,6 +11,8 @@ type Props = {
   imgClassName?: string;
   priority?: boolean;
   style?: React.CSSProperties;
+  /** Inline style for the <img> itself, e.g. objectPosition. */
+  imgStyle?: React.CSSProperties;
 };
 
 export function imageSrc(photo: string, width = 960) {
@@ -24,7 +26,7 @@ export function imageMeta(photo: string) {
 }
 
 /** Responsive WebP image with intrinsic size, so the layout never jumps. */
-export function Picture({ photo, alt, sizes, className, imgClassName, priority, style }: Props) {
+export function Picture({ photo, alt, sizes, className, imgClassName, priority, style, imgStyle }: Props) {
   const meta = images[photo as ImageKey];
   if (!meta) throw new Error(`Unknown photo "${photo}". Run npm run images.`);
   const srcSet = meta.widths.map((w) => `/media/${photo}-${w}.webp ${w}w`).join(", ");
@@ -43,6 +45,7 @@ export function Picture({ photo, alt, sizes, className, imgClassName, priority, 
         decoding="async"
         fetchPriority={priority ? "high" : "auto"}
         className={imgClassName ?? "h-full w-full object-cover"}
+        style={imgStyle}
       />
     </div>
   );

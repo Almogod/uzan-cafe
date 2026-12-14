@@ -9,6 +9,14 @@
     ],
     "color": "rgb(24 24 24)"
   },
+  "american-chopsuey": {
+    "width": 420,
+    "height": 333,
+    "widths": [
+      420
+    ],
+    "color": "rgb(248 216 168)"
+  },
   "cafe-exterior": {
     "width": 4000,
     "height": 3000,
@@ -18,6 +26,32 @@
       1600
     ],
     "color": "rgb(8 8 8)"
+  },
+  "chicken-noodles": {
+    "width": 610,
+    "height": 395,
+    "widths": [
+      480,
+      610
+    ],
+    "color": "rgb(232 216 184)"
+  },
+  "cold-coffee-cups": {
+    "width": 480,
+    "height": 410,
+    "widths": [
+      480
+    ],
+    "color": "rgb(248 248 248)"
+  },
+  "cold-coffees": {
+    "width": 815,
+    "height": 653,
+    "widths": [
+      480,
+      815
+    ],
+    "color": "rgb(248 248 248)"
   },
   "comfort-plate": {
     "width": 1500,
@@ -49,6 +83,31 @@
     ],
     "color": "rgb(216 184 136)"
   },
+  "cup-urmi": {
+    "width": 340,
+    "height": 413,
+    "widths": [
+      340
+    ],
+    "color": "rgb(88 88 40)"
+  },
+  "fried-momos": {
+    "width": 420,
+    "height": 280,
+    "widths": [
+      420
+    ],
+    "color": "rgb(8 8 8)"
+  },
+  "garden-interior": {
+    "width": 629,
+    "height": 726,
+    "widths": [
+      480,
+      629
+    ],
+    "color": "rgb(232 200 168)"
+  },
   "golden-evening": {
     "width": 2000,
     "height": 1500,
@@ -58,6 +117,15 @@
       1600
     ],
     "color": "rgb(40 40 24)"
+  },
+  "momos-noodles": {
+    "width": 637,
+    "height": 723,
+    "widths": [
+      480,
+      637
+    ],
+    "color": "rgb(24 72 104)"
   },
   "night-ambience": {
     "width": 2000,
@@ -88,6 +156,26 @@
       1600
     ],
     "color": "rgb(56 120 136)"
+  },
+  "table-spread": {
+    "width": 982,
+    "height": 546,
+    "widths": [
+      480,
+      960,
+      982
+    ],
+    "color": "rgb(88 120 136)"
+  },
+  "three-cups": {
+    "width": 1125,
+    "height": 448,
+    "widths": [
+      480,
+      960,
+      1125
+    ],
+    "color": "rgb(24 24 24)"
   },
   "cup-mousumi": {
     "width": 1000,

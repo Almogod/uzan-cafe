@@ -1,6 +1,5 @@
-// Signature drinks and dishes. Items and quotes come from what guests order and say in
-// Google reviews. Prices: only confirmed prices are filled in; set `price` (in rupees) for the
-// rest from the menu card and it appears on the site automatically.
+// Signature drinks and dishes for the home page. Items and quotes come from what guests order
+// and say in Google reviews; prices come from the cafe's menu card (see fullMenu.ts for the rest).
 
 export type Layer = { color: string; stop: number };
 
@@ -10,8 +9,12 @@ export type MenuItem = {
   kind: "drink" | "food";
   description: string;
   price: number | null;
+  /** Show the price as "from ₹…" when the dish comes in several versions. */
+  priceFrom?: boolean;
   /** Photo key from images.generated.json. Without one, drinks get an illustrated cup. */
   photo?: string;
+  /** CSS object-position for the photo crop. */
+  photoPosition?: string;
   /** Liquid layers from bottom (stop 0) to top (stop 1); used by illustrations and the 3D cup. */
   layers?: Layer[];
   tag?: string;
@@ -24,7 +27,7 @@ export const menu: MenuItem[] = [
     name: "Mango Matcha",
     kind: "drink",
     description: "Iced matcha poured over sweet mango.",
-    price: null,
+    price: 229,
     photo: "cup-gorgeous",
     layers: [
       { color: "#F7A928", stop: 0 },
@@ -43,7 +46,9 @@ export const menu: MenuItem[] = [
     name: "Strawberry Matcha",
     kind: "drink",
     description: "Iced matcha layered over strawberry.",
-    price: null,
+    price: 229,
+    photo: "cup-urmi",
+    photoPosition: "50% 35%",
     layers: [
       { color: "#E2476B", stop: 0 },
       { color: "#F27C98", stop: 0.45 },
@@ -57,7 +62,7 @@ export const menu: MenuItem[] = [
     name: "Coconut Matcha",
     kind: "drink",
     description: "Iced matcha with creamy coconut.",
-    price: null,
+    price: 229,
     layers: [
       { color: "#F4F1E8", stop: 0 },
       { color: "#ECE8DA", stop: 0.45 },
@@ -67,19 +72,20 @@ export const menu: MenuItem[] = [
     quote: { text: "I love their coconut matcha, mango matcha, American chopsuey.", name: "Niva" },
   },
   {
-    id: "tiramisu-latte",
-    name: "Tiramisu Latte",
+    id: "cold-coffee",
+    name: "Cold Coffee",
     kind: "drink",
-    description: "The café's much-talked-about latte.",
-    price: null,
+    description: "Iced, milky and the best seller on the board.",
+    price: 159,
+    photo: "cold-coffee-cups",
+    photoPosition: "50% 30%",
     layers: [
-      { color: "#6B4128", stop: 0 },
-      { color: "#A87550", stop: 0.5 },
-      { color: "#E9D3B4", stop: 0.75 },
-      { color: "#F6EBDA", stop: 1 },
+      { color: "#7A4A2C", stop: 0 },
+      { color: "#A8754E", stop: 0.35 },
+      { color: "#D9B98F", stop: 0.7 },
+      { color: "#F1E2C8", stop: 1 },
     ],
-    tag: "Guest favourite",
-    quote: { text: "The Tiramisu Latte was heavenly.", name: "Vaswati" },
+    tag: "Best seller",
   },
   {
     id: "mango-shake",
@@ -99,43 +105,48 @@ export const menu: MenuItem[] = [
     id: "momos",
     name: "Momos",
     kind: "food",
-    description: "Chicken or veg, steamed or fried, with red chutney.",
-    price: null,
+    description: "Chicken or veg; steamed, fried or pan fried, with red chutney.",
+    price: 89,
+    priceFrom: true,
     photo: "comfort-plate",
     tag: "Must try",
     quote: { text: "The veg fried momo was too juicy.", name: "Kritika" },
+  },
+  {
+    id: "american-chopsuey",
+    name: "American Chopsuey",
+    kind: "food",
+    description: "Crispy noodles, sweet and tangy sauce, a fried egg on top.",
+    price: 139,
+    priceFrom: true,
+    photo: "american-chopsuey",
+    quote: { text: "Chinese chopsuey and momos are must try.", name: "Anamika" },
   },
   {
     id: "honey-chilli-potato",
     name: "Honey Chilli Potato",
     kind: "food",
     description: "Crispy potato tossed in honey and chilli.",
-    price: null,
+    price: 149,
     quote: { text: "The honey chilli potato was very nice.", name: "Chirag" },
   },
   {
-    id: "american-chopsuey",
-    name: "American Chopsuey",
+    id: "chicken-noodles",
+    name: "Chicken Noodles",
     kind: "food",
-    description: "Crispy noodles under a sweet and tangy sauce.",
-    price: null,
-    quote: { text: "Chinese chopsuey and momos are must try.", name: "Anamika" },
+    description: "Wok-tossed with chicken and veg. Plain, Szechuan or in gravy.",
+    price: 179,
+    priceFrom: true,
+    photo: "chicken-noodles",
+    photoPosition: "50% 60%",
   },
   {
     id: "chicken-yakitori",
     name: "Chicken Yakitori",
     kind: "food",
     description: "Grilled chicken skewers.",
-    price: null,
+    price: 249,
     quote: { text: "I tried their chicken yakitori, which was delicious.", name: "Roohi" },
-  },
-  {
-    id: "paneer-butter-masala",
-    name: "Paneer Butter Masala",
-    kind: "food",
-    description: "Paneer in a rich, buttery tomato gravy.",
-    price: null,
-    quote: { text: "Everything tasted fresh and comforting.", name: "Gogo" },
   },
 ];
 

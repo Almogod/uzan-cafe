@@ -65,7 +65,7 @@ const jsonLd = {
   telephone: site.phone,
   priceRange: site.priceRange,
   servesCuisine: ["Cafe", "Coffee", "Matcha", "Indo-Chinese", "Momos"],
-  hasMenu: `${SITE_URL}/#menu`,
+  hasMenu: `${SITE_URL}/menu/`,
   acceptsReservations: false,
   address: {
     "@type": "PostalAddress",

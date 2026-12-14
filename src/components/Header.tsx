@@ -2,6 +2,7 @@
 
 import {MapPin, Menu, X } from "lucide-react";
 import { Instagram } from "./InstagramIcon";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/data/site";
 import { hoursSummary } from "@/lib/hours";
@@ -10,6 +11,8 @@ import { Logo } from "./Logo";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // With trailing slashes on, the path may come back as "/menu" or "/menu/".
+  const current = usePathname().replace(/\/?$/, "/");
   const panel = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -51,7 +54,7 @@ export function Header() {
       style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
       <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
-        <a href="#top" className="text-[1.7rem] sm:text-[1.9rem]" aria-label="Cafe Uzan, back to top">
+        <a href="/#top" className="text-[1.7rem] sm:text-[1.9rem]" aria-label="Cafe Uzan home">
           <Logo />
         </a>
 
@@ -61,7 +64,8 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="rounded-full px-4 py-2 text-[0.95rem] font-medium text-chalk/80 transition hover:bg-white/8 hover:text-chalk"
+                  aria-current={current === item.href ? "page" : undefined}
+                  className="rounded-full px-4 py-2 aria-[current=page]:text-sign text-[0.95rem] font-medium text-chalk/80 transition hover:bg-white/8 hover:text-chalk"
                 >
                   {item.label}
                 </a>
@@ -80,7 +84,7 @@ export function Header() {
           >
             <Instagram className="h-5 w-5" />
           </a>
-          <a href="#visit" className="btn-sign hidden min-h-11 px-5 text-sm lg:inline-flex">
+          <a href="/#visit" className="btn-sign hidden min-h-11 px-5 text-sm lg:inline-flex">
             <MapPin className="h-4 w-4" aria-hidden /> Find us
           </a>
           <button
@@ -112,6 +116,7 @@ export function Header() {
               <li key={item.href}>
                 <a
                   href={item.href}
+                  aria-current={current === item.href ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className="group flex items-baseline gap-4 rounded-2xl py-3 font-display text-[2.1rem] leading-none text-chalk sm:text-5xl"
                 >

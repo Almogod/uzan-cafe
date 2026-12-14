@@ -1,8 +1,9 @@
 "use client";
 
-import {ArrowUpRight, Soup, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Soup, UtensilsCrossed } from "lucide-react";
 import { Instagram } from "./InstagramIcon";
 import { useState } from "react";
+import { fullMenuStats } from "@/data/fullMenu";
 import { menu, type MenuItem } from "@/data/menu";
 import { site } from "@/data/site";
 import { CupIllustration } from "./CupIllustration";
@@ -25,6 +26,7 @@ function Visual({ item, index, feature }: { item: MenuItem; index: number; featu
         sizes={feature ? "(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 112px" : "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 112px"}
         className="absolute inset-0"
         imgClassName="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+        imgStyle={item.photoPosition ? { objectPosition: item.photoPosition } : undefined}
       />
     );
   }
@@ -70,14 +72,14 @@ function Card({ item, index }: { item: MenuItem; index: number }) {
             </span>
           )}
         </div>
-        <div className="flex min-w-0 flex-1 flex-col py-1 sm:p-5">
+        <div className={`flex min-w-0 flex-1 flex-col py-1 sm:p-5 ${feature ? "lg:flex-none" : ""}`}>
           <div className="flex items-start justify-between gap-3">
             <h3 className={`font-display font-semibold leading-tight ${feature ? "text-xl sm:text-3xl" : "text-xl"}`}>
               {item.name}
             </h3>
             {item.price !== null && (
-              <span className="shrink-0 rounded-full bg-sign/15 px-2.5 py-0.5 text-sm font-semibold text-sign">
-                ₹{item.price}
+              <span className="shrink-0 rounded-full bg-sign/15 px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap text-sign">
+                {item.priceFrom && <span className="font-normal text-sign/75">from </span>}₹{item.price}
               </span>
             )}
           </div>
@@ -148,12 +150,12 @@ export function MenuSection() {
         <div className="mt-10 flex flex-col gap-4 rounded-3xl bg-white/5 p-5 ring-1 ring-white/10 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <p className="text-chalk/75">
             <span className="font-hand text-2xl text-sign">And plenty more:</span>{" "}
-            sizzlers, biryani, chowmein, burgers, sandwiches, shakes and mocktails.
+            {fullMenuStats.count} items in all, from sizzlers and combos to burgers, shakes and biryani.
           </p>
           <div className="flex flex-wrap gap-3">
             {site.fullMenuUrl && (
-              <a href={site.fullMenuUrl} target="_blank" rel="noopener noreferrer" className="btn-sign">
-                Full menu <ArrowUpRight className="h-4 w-4" aria-hidden />
+              <a href={site.fullMenuUrl} className="btn-sign">
+                Full menu & prices <ArrowRight className="h-4 w-4" aria-hidden />
               </a>
             )}
             {site.zomatoUrl && (
