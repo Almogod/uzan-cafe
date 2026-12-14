@@ -1,0 +1,132 @@
+{
+  "ambient-lights": {
+    "width": 2000,
+    "height": 1333,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(24 24 24)"
+  },
+  "cafe-exterior": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(8 8 8)"
+  },
+  "comfort-plate": {
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ],
+    "color": "rgb(8 8 8)"
+  },
+  "counter-moments": {
+    "width": 2000,
+    "height": 1125,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(40 40 40)"
+  },
+  "cozy-corner": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(216 184 136)"
+  },
+  "golden-evening": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(40 40 24)"
+  },
+  "night-ambience": {
+    "width": 2000,
+    "height": 1500,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(8 8 8)"
+  },
+  "outdoor-seating": {
+    "width": 1500,
+    "height": 2000,
+    "widths": [
+      480,
+      960,
+      1500
+    ],
+    "color": "rgb(24 24 24)"
+  },
+  "personalised-drinks": {
+    "width": 4000,
+    "height": 3000,
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "color": "rgb(56 120 136)"
+  },
+  "cup-mousumi": {
+    "width": 1000,
+    "height": 1333,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "color": "rgb(120 88 72)"
+  },
+  "cup-joy": {
+    "width": 1000,
+    "height": 1333,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "color": "rgb(104 56 40)"
+  },
+  "cup-gorgeous": {
+    "width": 1000,
+    "height": 1333,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "color": "rgb(72 72 24)"
+  },
+  "cup-palash": {
+    "width": 1000,
+    "height": 1333,
+    "widths": [
+      480,
+      960,
+      1000
+    ],
+    "color": "rgb(88 56 40)"
+  }
+}

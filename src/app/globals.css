@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+@theme {
+  /* Evening base */
+  --color-night: #0a0f1f;
+  --color-night-2: #121a33;
+  --color-night-3: #1b2547;
+  /* Window frames */
+  --color-cobalt: #1d4ed8;
+  --color-cobalt-deep: #1638a6;
+  --color-cobalt-soft: #dbe5ff;
+  /* The UZAN sign */
+  --color-sign: #ffd23f;
+  --color-sign-deep: #f2b705;
+  /* Walls, paper notes, flowers */
+  --color-chalk: #fbf7ef;
+  --color-paper: #f4e9d3;
+  --color-paper-deep: #e9d8b6;
+  --color-bloom: #ff5c93;
+  --color-bloom-deep: #d93a73;
+  --color-leaf: #2e9e5b;
+  --color-brick: #e4572e;
+  --color-ink: #16161d;
+
+  --font-display: var(--font-playfair), "Georgia", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+
+  --animate-flicker: flicker 2.4s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-night text-chalk font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-sign);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sign);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+/* Section spacing: about a third tighter than before. */
+@utility section-y {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+@utility eyebrow {
+    @apply font-hand text-2xl leading-none sm:text-[1.7rem];
+  }
+
+@utility h2 {
+    @apply font-display text-[2.1rem] leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.6rem];
+  }
+
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[0.95rem] font-semibold whitespace-nowrap transition duration-200 select-none active:scale-[0.97];
+  }
+
+@utility btn-sign {
+    @apply btn bg-sign text-ink shadow-[0_10px_30px_-10px_rgba(255,210,63,0.7)] hover:bg-[#ffdc66];
+  }
+
+@utility btn-ghost {
+    @apply btn border border-white/25 bg-white/5 text-chalk backdrop-blur-md hover:border-white/50 hover:bg-white/10;
+  }
+
+@utility btn-ink {
+    @apply btn bg-ink text-chalk hover:bg-night-3;
+  }
+
+@utility btn-outline-ink {
+    @apply btn border border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/5;
+  }
+
+/* Paper texture for the notes section. */
+@utility paper {
+    background-color: var(--color-paper);
+    background-image:
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.18  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+      radial-gradient(120% 80% at 10% 0%, rgba(255, 255, 255, 0.55), transparent 60%),
+      radial-gradient(90% 70% at 100% 100%, rgba(201, 160, 98, 0.22), transparent 60%);
+  }
+
+@utility ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 31px,
+      rgba(29, 78, 216, 0.12) 31px 32px
+    );
+  }
+
+/* Masking-tape strip used on the photo-booth prints. */
+@utility tape {
+    @apply absolute left-1/2 h-6 w-20 -translate-x-1/2 bg-[#f7efd9]/85 shadow-sm;
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 50%);
+  }
+
+/* The rainbow umbrella stripe used as a divider. */
+@utility umbrella-stripe {
+    background: linear-gradient(
+      90deg,
+      var(--color-brick) 0 16.6%,
+      var(--color-sign) 0 33.3%,
+      var(--color-leaf) 0 50%,
+      var(--color-cobalt) 0 66.6%,
+      var(--color-chalk) 0 83.3%,
+      var(--color-bloom) 0 100%
+    );
+  }
+
+/* Carousel that lines up with the page container but scrolls to the screen edge. */
+@utility carousel-edge {
+  --edge: 1.25rem;
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+  @media (width >= 40rem) {
+    --edge: 2rem;
+  }
+  @media (width >= 64rem) {
+    --edge: max(2.5rem, calc((100vw - 80rem) / 2 + 2.5rem));
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Scroll reveal (set by <Reveal>). Content is visible without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  8% {
+    opacity: 0.15;
+  }
+  10% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.2;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  22% {
+    opacity: 0.3;
+  }
+  30%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-8px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Condensed face of the real UZAN sign, used for the wordmark and the 3D sign. */
+@font-face {
+  font-family: "Uzan Sign";
+  src: url("/fonts/oswald-700.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@theme {
+  --font-sign: "Uzan Sign", "Arial Narrow", sans-serif;
+}
