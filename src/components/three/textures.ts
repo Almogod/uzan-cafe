@@ -14,31 +14,6 @@ function finish(c: HTMLCanvasElement) {
   return tex;
 }
 
-/** Soft radial glow used behind the sign. */
-export function glowTexture() {
-  const c = canvas(128, 128);
-  const ctx = c.getContext("2d")!;
-  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  g.addColorStop(0, "rgba(255,255,255,0.9)");
-  g.addColorStop(0.35, "rgba(255,255,255,0.35)");
-  g.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 128, 128);
-  return finish(c);
-}
-
-/** Top-to-bottom gradient (first colour at the top). */
-export function verticalGradientTexture(colors: string[]) {
-  const c = canvas(4, 128);
-  const ctx = c.getContext("2d")!;
-  const g = ctx.createLinearGradient(0, 0, 0, 128);
-  colors.forEach((col, i) => g.addColorStop(i / Math.max(1, colors.length - 1), col));
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 4, 128);
-  return finish(c);
-}
-
-/** Liquid layers, bottom (stop 0) to top (stop 1), for a lathe whose v runs bottom to top. */
 export function layeredLiquidTexture(layers: { color: string; stop: number }[]) {
   const c = canvas(4, 256);
   const ctx = c.getContext("2d")!;

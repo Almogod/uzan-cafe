@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Landscape layouts with room for text and the cup side by side (laptops, tablets and phones held sideways). */
+@custom-variant wide (@media (min-aspect-ratio: 5/4) and (min-width: 640px));
+
 @theme {
   /* Evening base */
   --color-night: #0a0f1f;
@@ -222,4 +225,63 @@
 }
 @theme {
   --font-sign: "Uzan Sign", "Arial Narrow", sans-serif;
+}
+
+/* Hero photo: a slow settle on load. */
+@keyframes hero-settle {
+  from {
+    transform: scale(1.12);
+    filter: brightness(0.6);
+  }
+  to {
+    transform: scale(1.02);
+    filter: brightness(1);
+  }
+}
+.hero-settle {
+  animation: hero-settle 2.6s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-settle,
+  .rise {
+    animation: none;
+  }
+}
+
+/* The cup's photo stand-in, shown only where the 3D cup can't run. */
+[data-cup-fallback] {
+  display: none;
+}
+.no-webgl [data-cup-fallback] {
+  display: block;
+}
+
+@utility grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }

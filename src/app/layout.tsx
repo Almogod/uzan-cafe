@@ -101,8 +101,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script
-          // Marks JS as available so scroll-reveal styles only apply when they can be undone.
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          // Marks JS as available (scroll-reveal styles only apply when they can be undone), and flags missing or
+          // software-only WebGL (too slow for the 3D cups) so the photo stand-ins show without a flash.
+          // Add ?force3d to the URL to try the 3D anyway.
+          dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');try{var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl'),x=g&&g.getExtension('WEBGL_debug_renderer_info'),r=x?String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)):'';if(!g||(/swiftshader|llvmpipe|softpipe|software/i.test(r)&&location.search.indexOf('force3d')<0))d.classList.add('no-webgl');x=g&&g.getExtension('WEBGL_lose_context');x&&x.loseContext()}catch(e){d.classList.add('no-webgl')}" }}
         />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>

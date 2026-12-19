@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import { CupStandIn } from "./Hero";
 import { Picture } from "./Picture";
 import { Reveal } from "./Reveal";
 import { Stars } from "./Stars";
@@ -25,7 +26,7 @@ export function About() {
   return (
     <section id="story" aria-labelledby="story-title" className="section-y relative overflow-hidden bg-chalk text-ink">
       <div className="container-x">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid items-center gap-20 lg:grid-cols-12 lg:gap-16">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow text-cobalt">Our story</p>
             <h2 id="story-title" className="h2 mt-3">
@@ -58,7 +59,8 @@ export function About() {
             </a>
           </Reveal>
 
-          <Reveal className="relative lg:col-span-7" delay={120}>
+          {/* On phones the photo comes first, so the cup from the hero lands before the reading starts. */}
+          <Reveal className="relative order-first lg:order-none lg:col-span-7" delay={120}>
             <Picture
               photo="cafe-exterior"
               alt="Guests at Cafe Uzan's counter window under rainbow umbrellas"
@@ -66,18 +68,13 @@ export function About() {
               className="aspect-[4/3] overflow-hidden rounded-[1.75rem] shadow-[0_30px_60px_-30px_rgba(10,15,31,0.6)]"
               imgClassName="h-full w-full object-cover object-[50%_35%]"
             />
-            <figure className="absolute -bottom-8 -left-2 w-[42%] max-w-[15rem] -rotate-6 rounded-md bg-white p-2 pb-9 shadow-[0_18px_40px_-14px_rgba(10,15,31,0.55)] sm:-left-6 sm:p-3 sm:pb-11">
-              <Picture
-                photo="golden-evening"
-                alt="The UZAN sign lit up at dusk"
-                sizes="240px"
-                className="aspect-square overflow-hidden"
-                imgClassName="h-full w-full object-cover object-[60%_15%]"
-              />
-              <figcaption className="absolute inset-x-0 bottom-1.5 text-center font-hand text-lg text-ink/80 sm:bottom-2.5 sm:text-xl">
-                the real sign ✦
-              </figcaption>
-            </figure>
+            {/* The hero's cup lands here. */}
+            <div
+              data-cup-anchor="story"
+              className="absolute -bottom-12 left-[3%] aspect-[3/5] h-[64%] max-h-[24rem] sm:-bottom-14 sm:-left-6"
+            >
+              <CupStandIn />
+            </div>
           </Reveal>
         </div>
 

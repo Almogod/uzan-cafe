@@ -7,7 +7,7 @@ import path from "node:path";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "assets/photos");
 const OUT = path.join(ROOT, "public/media");
-const WIDTHS = [480, 960, 1600];
+const WIDTHS = [480, 960, 1600, 2000];
 
 // Close-ups of the four handwritten cups in personalised-drinks.jpg (4000x3000 original).
 const CUPS = [
@@ -20,7 +20,7 @@ const CUPS = [
 const manifest = {};
 
 async function emit(name, pipelineFactory, srcWidth, srcHeight) {
-  const widths = WIDTHS.filter((w) => w < srcWidth).concat(Math.min(srcWidth, 1600));
+  const widths = WIDTHS.filter((w) => w < srcWidth).concat(Math.min(srcWidth, 2000));
   const unique = [...new Set(widths)].sort((a, b) => a - b);
   for (const w of unique) {
     await pipelineFactory()

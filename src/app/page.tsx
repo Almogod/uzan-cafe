@@ -1,5 +1,6 @@
 import { About } from "@/components/About";
 import { FloatingCall } from "@/components/FloatingCall";
+import { FlyingCup } from "@/components/FlyingCup";
 import { Footer } from "@/components/Footer";
 import { Gallery } from "@/components/Gallery";
 import { Header } from "@/components/Header";
@@ -30,6 +31,7 @@ export default function Home() {
       </main>
       <Footer />
       <FloatingCall />
+      <FlyingCup />
     </>
   );
 }

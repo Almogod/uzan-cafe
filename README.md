@@ -23,7 +23,9 @@ Cloudflare Pages settings: build command `npm run build`, output directory `out`
 | Google review excerpts in the carousel | `src/data/reviews.ts` |
 | Gallery photos, captions and photo credits | `src/data/gallery.ts` |
 | Colours, fonts, spacing | `src/app/globals.css` (`@theme`) |
-| 3D storefront (hero) | `src/components/three/StorefrontScene.tsx` |
+| Hero (storefront photo, headline) | `src/components/Hero.tsx` |
+| 3D cup that stands in the hero and hops into the story section | `src/components/FlyingCup.tsx`, `src/components/three/FlyingCupScene.tsx` |
+| The cup model itself (shared by both 3D cups) | `src/components/three/CupModel.tsx` |
 | 3D "write your name" cup | `src/components/three/CupScene.tsx` |
 
 ### Common edits
@@ -43,9 +45,15 @@ Cloudflare Pages settings: build command `npm run build`, output directory `out`
 
 ## How the 3D behaves
 
-- The storefront scene loads after the page is idle, so the headline and buttons appear first. The cup scene
-  loads only when someone scrolls near it.
-- Both scenes stop rendering when they're off-screen, cap pixel density, and lower it on slow devices.
-- Without WebGL, the hero shows the real storefront photo and the cup section shows a real cup photo.
-- With "reduce motion" switched on, the scenes render still frames: no flicker, sway or idle rotation.
-- On touch screens, dragging sideways turns the scene and dragging up and down still scrolls the page.
+- The hero is the real photo of the lit sign. A 3D cold coffee with "hello YOU" on its band drops in once the
+  page has loaded and is idle, so the photo, headline and buttons appear first.
+- As you scroll, the cup hops in an arc, spins once and lands at the corner of the photo in the story section.
+  It positions itself on two boxes marked `data-cup-anchor="hero"` and `data-cup-anchor="story"`: move or
+  resize those boxes to change where it stands. The name and note are set in `FlyingCup.tsx`.
+- The cup is drawn on a see-through layer over the page that ignores taps and clicks, and it stops rendering
+  once both sections are off-screen.
+- The "write your name" cup in Moments loads only when someone scrolls near it.
+- Without WebGL, or where the browser only has a slow software renderer, both spots show a real cup photo
+  instead. Add `?force3d` to the URL to see the 3D anyway.
+- With "reduce motion" switched on, nothing bounces, sways or spins: the cup stands still in the hero and
+  appears in the story section once you scroll there.

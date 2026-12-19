@@ -48,17 +48,9 @@ export function useIdle(timeout = 2000) {
   return idle;
 }
 
-/** null until checked on the client, then whether WebGL can be used. */
+/** null until checked on the client, then whether WebGL can be used (the head script tests it once). */
 export function useWebGL() {
   const [ok, setOk] = useState<boolean | null>(null);
-  useEffect(() => {
-    try {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      setOk(!!gl);
-    } catch {
-      setOk(false);
-    }
-  }, []);
+  useEffect(() => setOk(!document.documentElement.classList.contains("no-webgl")), []);
   return ok;
 }
