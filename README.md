@@ -45,9 +45,12 @@ Cloudflare Pages settings: build command `npm run build`, output directory `out`
 
 ## How the 3D behaves
 
-- The hero is the real photo of the lit sign. A 3D cold coffee with "hello YOU" on its band drops in once the
-  page has loaded and is idle, so the photo, headline and buttons appear first.
-- As you scroll, the cup hops in an arc, spins once and lands at the corner of the photo in the story section.
+- The hero is the real photo of the lit sign. A small 3D cold coffee with "hello YOU" on its band drops onto a
+  "Best seller" card (which links to the coffee section of the menu) once the page has loaded and is idle, so
+  the photo, headline and buttons appear first. The card's text comes from the Cold Coffee entry in
+  `src/data/menu.ts`.
+- As you scroll, the cup hops in an arc, spins once and lands at the corner of the photo in the story section,
+  leaving an empty coaster on the card.
   It positions itself on two boxes marked `data-cup-anchor="hero"` and `data-cup-anchor="story"`: move or
   resize those boxes to change where it stands. The name and note are set in `FlyingCup.tsx`.
 - The cup is drawn on a see-through layer over the page that ignores taps and clicks, and it stops rendering

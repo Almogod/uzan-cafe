@@ -71,9 +71,12 @@ export function About() {
             {/* The hero's cup lands here. */}
             <div
               data-cup-anchor="story"
-              className="absolute -bottom-12 left-[3%] aspect-[3/5] h-[64%] max-h-[24rem] sm:-bottom-14 sm:-left-6"
+              className="absolute -bottom-10 left-[4%] aspect-[3/5] h-[46%] max-h-[15rem] sm:-bottom-12 sm:left-[3%]"
             >
               <CupStandIn />
+              <span className="absolute bottom-0 left-full ml-3 -rotate-3 font-hand text-xl whitespace-nowrap text-ink/65 sm:text-2xl" aria-hidden>
+                ↜ this one says hello to you
+              </span>
             </div>
           </Reveal>
         </div>

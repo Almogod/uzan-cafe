@@ -18,15 +18,17 @@ function useOpenStatus() {
   return status;
 }
 
-export function OpenBadge({ className = "" }: { className?: string }) {
+export function OpenBadge({ className = "", tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
   const status = useOpenStatus();
-  if (!status) return <span className={`inline-block h-8 w-40 ${className}`} aria-hidden />;
+  if (!status) return <span className={`inline-block h-7 w-36 ${className}`} aria-hidden />;
+  const colors =
+    tone === "dark"
+      ? "bg-white/8 text-chalk/80 ring-1 ring-white/12"
+      : status.open
+        ? "bg-leaf/15 text-[#1c7a44]"
+        : "bg-brick/12 text-[#b23d1a]";
   return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${
-        status.open ? "bg-leaf/15 text-[#1c7a44]" : "bg-brick/12 text-[#b23d1a]"
-      } ${className}`}
-    >
+    <span className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${colors} ${className}`}>
       <span className="relative flex h-2.5 w-2.5" aria-hidden>
         {status.open && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-leaf opacity-60" />}
         <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${status.open ? "bg-leaf" : "bg-brick"}`} />

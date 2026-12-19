@@ -129,10 +129,10 @@ function Rig({ name, note, layers, reducedMotion, onReady }: Omit<Props, "active
     } else {
       e = easeInOut(p);
       const arc = Math.sin(Math.PI * p);
-      lift = arc * Math.min(vh * 0.16, 150);
+      lift = arc * Math.min(vh * 0.11, 100);
       spin = Math.PI * 2 * e;
-      lean = arc * 0.28 * Math.sign(b.x - a.x || 1);
-      stretch = 1 + arc * 0.07;
+      lean = arc * 0.2 * Math.sign(b.x - a.x || 1);
+      stretch = 1 + arc * 0.05;
     }
     const x = a.x + (b.x - a.x) * e;
     const bottom = a.bottom + (b.bottom - a.bottom) * e;
